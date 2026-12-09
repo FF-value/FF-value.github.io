@@ -1,17 +1,19 @@
 <!DOCTYPE html>
-<html lang="zh">
-<head><meta charset="utf-8"><title>授权回调</title></head>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><title>Callback de autorização</title></head>
 <body style="font-family:system-ui;padding:40px;max-width:720px">
-  <h3>授权回调页</h3>
-  <p>请复制下面的授权码，粘贴到脚本的 --code 参数里：</p>
+  <h3>Página de callback de autorização</h3>
+  <p>Copie o código abaixo e cole no parâmetro --code do seu script:</p>
   <input id="c" readonly style="width:100%;padding:10px;font-size:16px;border:1px solid #ccc;border-radius:6px">
   <p id="tip" style="color:#666"></p>
 </body>
 <script>
   const code = new URLSearchParams(location.search).get('code') || '';
   const box = document.getElementById('c');
-  box.value = code || '未收到 code';
-  document.getElementById('tip').textContent = code ? '已获取授权码，长按或 Ctrl+C 复制' : '没有检测到 code 参数，请确认是否从授权页跳转过来';
+  box.value = code || 'Código não recebido';
+  document.getElementById('tip').textContent = code
+    ? 'Código obtido. Selecione e copie (Ctrl+C).'
+    : 'Nenhum parâmetro "code" detectado. Verifique se você chegou aqui pela página de autorização.';
   if (code) { box.select(); }
 </script>
 </html>
