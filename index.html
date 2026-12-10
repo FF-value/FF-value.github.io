@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gestão Loja HE — Integração in-house Mercado Livre</title>
+<style>
+  :root{
+    --ink:#0d1b2a; --ink-2:#16293d; --gold:#d2a24c; --gold-soft:#f0d9ad;
+    --paper:#f6f7f9; --line:#e3e6ea; --text:#1f2a37; --muted:#5d6b7a;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    line-height:1.65;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:980px;margin:0 auto;padding:0 24px}
+  /* ===== header ===== */
+  header{position:sticky;top:0;z-index:10;background:rgba(246,247,249,.92);
+    backdrop-filter:saturate(140%) blur(8px);border-bottom:1px solid var(--line)}
+  .bar{display:flex;align-items:center;gap:12px;height:66px}
+  .bar img{width:34px;height:34px;border-radius:9px}
+  .bar .nm{font-weight:700;letter-spacing:.2px}
+  .bar .tag{margin-left:auto;font-size:12px;color:var(--muted);
+    border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px}
+  /* ===== hero ===== */
+  .hero{padding:64px 0 12px}
+  .kicker{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--gold);font-weight:700}
+  h1{font-size:40px;line-height:1.2;margin:16px 0 18px;letter-spacing:-.5px}
+  h1 em{font-style:normal;color:var(--gold)}
+  .lead{font-size:17px;color:var(--muted);max-width:720px}
+  .badges{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 0}
+  .badge{background:#fff;border:1px solid var(--line);border-radius:999px;
+    padding:7px 14px;font-size:13px;color:#334155;display:inline-flex;align-items:center;gap:8px}
+  .dot{width:6px;height:6px;border-radius:50%;background:var(--gold);display:inline-block}
+  /* ===== sections ===== */
+  section{padding:46px 0}
+  h2{font-size:22px;margin:0 0 8px;letter-spacing:-.2px}
+  .sub{color:var(--muted);font-size:14px;margin:0 0 24px}
+  /* ===== cards ===== */
+  .grid{display:grid;gap:16px;grid-template-columns:repeat(3,1fr)}
+  .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 20px 18px}
+  .card .ico{width:34px;height:34px;border-radius:9px;background:var(--ink);
+    display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+  .card .ico span{color:var(--gold);font-size:15px;font-weight:700}
+  .card h3{font-size:15px;margin:0 0 6px}
+  .card p{margin:0;font-size:13.5px;color:var(--muted)}
+  /* ===== table ===== */
+  .tbl{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);
+    border-radius:14px;overflow:hidden;font-size:13.5px}
+  .tbl th,.tbl td{padding:13px 16px;text-align:left;border-bottom:1px solid var(--line)}
+  .tbl th{background:#fafbfc;font-weight:600;font-size:12.5px;color:#475569;
+    letter-spacing:.04em;text-transform:uppercase}
+  .tbl tr:last-child td{border-bottom:none}
+  .tbl td span.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;color:#0f766e}
+  /* ===== flow ===== */
+  .flow{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:s}
+  .step{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;
+    position:relative}
+  .step .n{font-size:12px;font-weight:700;color:var(--gold);letter-spacing:.1em;margin-bottom:8px}
+  .step h3{font-size:14.5px;margin:0 0 6px}
+  .step p{margin:0;font-size:13px;color:var(--muted)}
+  /* ===== limits ===== */
+  .limits{background:var(--ink);color:#dbe4ee;border-radius:18px;padding:34px 32px}
+  .limits h2{color:#fff;margin-bottom:18px}
+  .limits ul{margin:0;padding-left:18px}
+  .limits li{margin:9px 0;font-size:14px}
+  .limits li b{color:var(--gold-soft)}
+  /* ===== footer ===== */
+  footer{border-top:1px solid var(--line);margin-top:40px;padding:26px 0 46px;
+    font-size:12.5px;color:var(--muted)}
+  footer .row{display:flex;flex-wrap:wrap;gap:8px 18px}
+  @media (max-width:860px){
+    .grid,.flow{grid-template-columns:1fr}
+    h1{font-size:30px}
+    .hero{padding:40px 0 6px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <img src="app-icon-400.png" alt="Gestão Loja HE">
+    <span class="nm">Gestão Loja HE</span>
+    <span class="tag">Integração in-house · MLB</span>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ===== Hero ===== -->
+  <div class="hero">
+    <div class="kicker"><span class="dot"></span> Aplicação privada de gestão</div>
+    <h1>Centralizar os dados da própria loja<br><em>e operar com previsibilidade.</em></h1>
+    <p class="lead">
+      Ferramenta interna desenvolvida para a nossa própria operação no Mercado Livre Brasil.
+      Conecta-se via API oficial (OAuth 2.0) para sincronizar anúncios, estoque, pedidos,
+      envios e métricas em um único painel — substituindo planilhas manuais e conferências repetitivas.
+    </p>
+    <div class="badges">
+      <span class="badge"><span class="dot"></span> Uso exclusivo da própria loja</span>
+      <span class="badge"><span class="dot"></span> Não é oferecida a terceiros</span>
+      <span class="badge"><span class="dot"></span> API oficial · OAuth 2.0</span>
+    </div>
+  </div>
+
+  <!-- ===== O que a aplicação faz ===== -->
+  <section>
+    <h2>O que a aplicação faz</h2>
+    <p class="sub">Cinco frentes operacionais, todas dentro da mesma conta de vendedor.</p>
+    <div class="grid">
+      <div class="card">
+        <div class="ico"><span>01</span></div>
+        <h3>Catálogo e estoque</h3>
+        <p>Sincronização de anúncios, títulos, atributos e disponibilidade. Atualização em lote de preço e estoque com validação antes do envio.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><span>02</span></div>
+        <h3>Pedidos e faturamento</h3>
+        <p>Coleta incremental de pedidos, conferência de valores e apoio à emissão de nota fiscal antes do despacho.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><span>03</span></div>
+        <h3>Envios e logística</h3>
+        <p>Acompanhamento de pacotes, status de coleta e prazos, com alerta para pedidos parados ou atrasados.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><span>04</span></div>
+        <h3>Pós-venda</h3>
+        <p>Leitura e organização de perguntas e mensagens, com fila de atendimento e histórico por pedido.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><span>05</span></div>
+        <h3>Métricas e relatórios</h3>
+        <p>Consolidação de visitas, reputação e desempenho de anúncios em relatórios internos periódicos.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><span>06</span></div>
+        <h3>Publicidade</h3>
+        <p>Leitura de impressões, cliques, custo e retorno das campanhas de Product Ads para acompanhar eficiência.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Escopos ===== -->
+  <section>
+    <h2>Dados acessados e escopos solicitados</h2>
+    <p class="sub">Somente o necessário para a operação. Nenhum escopo além dos listados abaixo.</p>
+    <div style="overflow-x:auto">
+      <table class="tbl">
+        <thead>
+          <tr><th>Domínio</th><th>O que é acessado</th><th>Permissão</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><span>Usuário</span></td><td><span>Dados da conta e identificação do vendedor</span></td><td><span class="mono">users</span></td></tr>
+          <tr><td><span>Publicação</span></td><td><span>Anúncios, atributos, preço e estoque</span></td><td><span class="mono">read + write</span></td></tr>
+          <tr><td><span>Vendas</span></td><td><span>Pedidos, envios, devoluções e reclamações</span></td><td><span class="mono">read + write</span></td></tr>
+          <tr><td><span>Comunicação</span></td><td><span>Perguntas e mensagens pós-venda</span></td><td><span class="mono">read + write</span></td></tr>
+          <tr><td><span>Métricas</span></td><td><span>Visitas, reputação e relatórios operacionais</span></td><td><span class="mono">read</span></td></tr>
+          <tr><td><span>Publicidade</span></td><td><span>Campanhas de Product Ads e seus indicadores</span></td><td><span class="mono">read</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ===== Fluxo ===== -->
+  <section>
+    <h2>Como a autorização funciona</h2>
+    <p class="sub">Fluxo padrão OAuth 2.0, com tokens renovados automaticamente.</p>
+    <div class="flow">
+      <div class="step">
+        <div class="n">PASSO 01</div>
+        <h3>Autorização do vendedor</h3>
+        <p>O titular da conta autoriza a aplicação em ambiente oficial do Mercado Livre, informando login e senha apenas na plataforma.</p>
+      </div>
+      <div class="step">
+        <div class="n">PASSO 02</div>
+        <h3>Troca por token</h3>
+        <p>A aplicação recebe um código temporário e o troca por token de acesso no backend, sem expor credenciais no navegador.</p>
+      </div>
+      <div class="step">
+        <div class="n">PASSO 03</div>
+        <h3>Uso interno e renovação</h3>
+        <p>Os dados alimentam o painel interno. O token é renovado de forma controlada e pode ser revogado a qualquer momento.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Limites ===== -->
+  <section>
+    <div class="limits">
+      <h2>Limites e compromissos</h2>
+      <ul>
+        <li><b>Escopo restrito:</b> a aplicação acessa apenas a conta da própria empresa, não coletando dados de outros vendedores.</li>
+        <li><b>Sem oferta comercial:</b> não é distribuída, licenciada ou vendida a terceiros, nem listada em lojas de aplicativos.</li>
+        <li><b>Armazenamento interno:</b> os dados ficam em ambiente controlado da empresa, com acesso restrito à equipe responsável.</li>
+        <li><b>Credenciais protegidas:</b> client secret e tokens são mantidos no servidor, nunca no frontend, em logs públicos ou em repositórios.</li>
+        <li><b>Revogação imediata:</b> a autorização pode ser removida pelo próprio vendedor a qualquer momento, encerrando o acesso.</li>
+        <li><b>Uso responsável:</b> chamadas dentro dos limites de requisição da plataforma, com controle de erros e novas tentativas.</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap row">
+      <span>Gestão Loja HE · aplicação privada de gestão</span>
+      <span>Site: MLB (Brasil)</span>
+      <span>Responsável: titular da conta</span>
+    </div>
+  </footer>
+
+</main>
+</body>
+</html>
